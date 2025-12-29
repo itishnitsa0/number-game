@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игра - Порядок чисел</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body data-theme="light" data-page="game">
+    <div class="container-game">
+        
+        <header class="info-panel">
+            <span id="player-name" class="status-item">Имя пользователя</span>
+            <span id="current-level-display" class="status-item">Уровень: 1</span>
+            <span id="score" class="status-item">Очки: 0</span>
+            <span id="lives" class="status-item">Жизни: 3</span>
+            <span id="timer" class="status-item">Время: 02:00</span>
+            <button id="btn-pause" class="btn btn-pause">Пауза</button>
+        </header>
+
+        <main class="game-layout">
+            
+            <section class="controls-card card card-left">
+                <div class="level-info">
+                    <h3 class="level-title">
+                        Уровень: <span class="current-level-indicator">1</span>
+                        <button class="tooltip-trigger" id="level-tooltip-trigger" type="button" title="Подсказка">❓</button>
+                    </h3>
+                    <div id="hint" class="level-description">Описание, что нужно делать на этом уровне.</div>
+                </div>
+                
+                <div class="level-jump-controls">
+                    <h4 class="card-subtitle">Выберите уровень</h4>
+                    <select id="jump-level" class="input-field select-level">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </select>
+                    <button id="jump-btn" class="btn btn-jump">Перейти</button>
+                </div>
+            </section>
+
+            <section class="game-card card card-right">
+                <div id="game-area" class="game-area">
+                    </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="custom-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 id="modal-title" class="modal-title">Название</h2>
+            <div id="modal-body">Тело сообщения</div>
+            <button id="modal-button" class="btn">ОК</button>
+        </div>
+    </div>
+
+    <div id="pause-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 class="modal-title">Игра на паузе</h2>
+            <p>Вы хотите продолжить или выйти?</p>
+            <button id="pause-resume" class="btn">Продолжить</button>
+            <button id="pause-exit" class="btn">Выйти в меню</button>
+        </div>
+    </div>
+
+    <div id="hint-modal" class="modal-overlay hidden">
+        <div class="modal-content hint-modal">
+            <button id="hint-modal-close" class="modal-close" aria-label="Закрыть подсказку">×</button>
+            <h2 id="hint-modal-title" class="modal-title">Подсказка уровня</h2>
+            <div id="hint-modal-body" class="modal-body">Загрузка подсказки...</div>
+        </div>
+    </div>
+    
+    <script type="module" src="src/main_game.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Таблица результатов</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body data-theme="light" data-page="score">
+
+    <header class="score-header">
+        <nav>
+            <a href="index.html"><button class="nav-btn btn">На главную</button></a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="card card-center score-card">
+            <h2 class="card-title">Таблица результатов</h2>
+            
+           <div class="score-table-wrapper">
+            <table id="score-table">
+                <thead>
+                    <tr>
+                        <th>Рейтинг</th>
+                        <th>Имя пользователя</th>
+                        <th>Очки</th>
+                        <th>Уровень</th>
+                    </tr>
+                </thead>
+                <tbody id="score-tbody">
+                    </tbody>
+            </table>
+           </div>
+            <button id="btn-clear-scores" class="btn btn-clear-scores">Очистить таблицу</button>
+        </div>
+    </main>
+
+    <script type="module" src="src/main_score.js"></script>
+</body>
+</html>

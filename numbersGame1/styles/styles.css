@@ -1,0 +1,734 @@
+/* 0. Палитра и шрифты */
+:root {
+    --color-pink-card: #F9D9E2; 
+    --color-bright-pink: #ff1493; 
+    --color-text-dark: #1f1f1f; 
+    --color-text-light: #ffffff; 
+    
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+
+    /* Переменные для тем */
+    --bg-light: #F4F4F4;
+    --bg-dark: #383838;
+}
+
+/* 1. Общие стили */
+body {
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.5s, color 0.5s;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-title);
+    font-weight: 700;
+    margin: 0 0 10px 0;
+}
+
+.app-title {
+    font-size: 2.5em;
+    color: var(--color-text-dark);
+}
+
+/* 2. Темы */
+body[data-theme="light"] {
+    background-color: var(--bg-light);
+    color: var(--color-text-dark);
+}
+
+body[data-theme="dark"] {
+    background-color: var(--bg-dark);
+    color: var(--color-text-light);
+}
+
+/* Элементы, которые меняют цвет в темной теме */
+body[data-theme="dark"] .card {
+    background-color: var(--color-pink-card);
+    color: var(--color-text-dark);
+}
+
+body[data-theme="dark"] .app-title,
+body[data-theme="dark"] .nav-btn,
+body[data-theme="dark"] .status-item,
+body[data-theme="dark"] .level-title,
+body[data-theme="dark"] .level-description {
+    color: var(--color-text-light); 
+}
+body[data-theme="dark"] .nav-btn {
+    color: var(--color-text-light);
+}
+body[data-theme="dark"] .nav-btn:hover {
+    color: var(--color-pink-card);
+}
+body[data-theme="dark"] .card-title {
+    color: var(--color-text-dark); 
+}
+
+/* 3. Карточки и формы */
+.card {
+    background-color: var(--color-pink-card);
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.card-center {
+    margin-top: 15vh;
+    width: 350px;
+    text-align: center;
+}
+
+.card-title {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+.input-field {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin: 10px 0 20px 0;
+    border: none;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    background-color: white;
+    color: var(--color-text-dark);
+}
+
+/* 4. Кнопки и анимации */
+.btn {
+    font-family: var(--font-body);
+    padding: 10px 25px;
+    margin: 5px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    background-color: white; 
+    color: var(--color-text-dark);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    background-color: var(--color-bright-pink); 
+    color: white;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(-1px) scale(1.0);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.nav-btn {
+    background: none;
+    box-shadow: none;
+    color: var(--color-text-dark);
+    font-size: 1.1em;
+    padding: 5px 10px;
+}
+.nav-btn:hover {
+    color: var(--color-bright-pink);
+    background: none;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 5. Структура страницы index.html */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 1000px;
+    padding: 20px 0;
+}
+.main-content {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* 6. Структура страницы game.html */
+.container-game {
+    width: 95%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+}
+
+.info-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: none;
+    box-shadow: none;
+    padding: 20px 0;
+    width: 100%;
+}
+
+.status-item {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin: 0 10px;
+}
+.btn-pause {
+    padding: 8px 15px;
+}
+
+.game-layout {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+    min-height: 500px;
+}
+
+.card-left {
+    width: 30%;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.card-right {
+    flex-grow: 1;
+    min-width: 500px;
+}
+
+.level-title {
+    font-size: 1.3em;
+    color: var(--color-text-dark);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+.tooltip-trigger {
+    background: transparent;
+    border: none;
+    cursor: help;
+    font-size: 0.8em;
+    opacity: 0.7;
+    transition: opacity 0.2s, transform 0.2s;
+    user-select: none;
+    display: inline-block;
+}
+.tooltip-trigger:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+.tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    margin-bottom: 10px;
+    background-color: var(--color-text-dark);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.85em;
+    line-height: 1.5;
+    max-width: 300px;
+    width: max-content;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(5px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+.tooltip.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+.tooltip-content {
+    text-align: left;
+}
+.tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 20px;
+    border: 6px solid transparent;
+    border-top-color: var(--color-text-dark);
+}
+.level-description {
+    font-size: 0.9em;
+    margin-bottom: 20px;
+    color: var(--color-text-dark);
+}
+.level-jump-controls {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+.select-level {
+    width: 50px;
+    margin-right: 10px;
+    text-align: center;
+}
+.btn-jump {
+    padding: 8px 15px;
+}
+
+.btn-clear-scores {
+    margin-top: 15px;
+}
+
+.score-table-wrapper {
+    overflow-x: auto;
+}
+
+/* Игровое поле */
+.game-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    align-items: center;
+    gap: 15px;
+    min-height: 250px;
+    padding: 20px;
+    border-radius: 15px;
+    background-color: rgba(255, 255, 255, 0.5); 
+}
+/* Элементы игры */
+.number-item,
+.item.number-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    background-color: white; 
+    color: var(--color-text-dark);
+    font-size: 1.5em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+/* Плавная анимация для элементов уровня 2 */
+.item.number-item.level-2 {
+    will-change: transform, left, top;
+    transition: left 0.1s ease-out, top 0.1s ease-out, transform 0.2s, box-shadow 0.2s;
+}
+.number-item:hover,
+.item.number-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.number-item.correct-selected,
+.item.number-item.correct-selected {
+    background-color: #90EE90; 
+    border: 2px solid #32CD32; 
+    color: var(--color-text-dark);
+    transition: all 0.3s ease;
+}
+/* Контейнер для выбранных чисел */
+.selected-numbers-container {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    border: 2px solid var(--color-bright-pink);
+}
+.selected-numbers-label {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--color-text-dark);
+    font-size: 0.95em;
+}
+.selected-numbers-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.selected-number-badge {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #90EE90;
+    border: 2px solid #32CD32;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 1.1em;
+    color: var(--color-text-dark);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    animation: fadeInScale 0.3s ease-out;
+}
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Поле ввода для уровня 1 */
+.level1-input-wrap {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.level1-input-label {
+    font-weight: 600;
+    font-size: 0.95em;
+    color: var(--color-text-dark);
+}
+.level1-input {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 2px solid rgba(0,0,0,0.1);
+    font-size: 1em;
+    font-family: var(--font-body);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.level1-input:focus {
+    border-color: var(--color-bright-pink);
+    box-shadow: 0 0 0 3px rgba(255,20,147,0.2);
+}
+
+/* Уровень 2 */
+.drop-zone {
+    width: 60px;
+    height: 60px;
+    border: 2px dashed var(--color-bright-pink);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.8);
+    transition: background-color 0.2s;
+    overflow: hidden;
+}
+.drop-zone.sign-zone {
+    width: 40px; 
+}
+.check-expression-btn {
+    margin-top: 20px;
+    width: 100%;
+}
+
+/* 7. Структура страницы score.html */
+.score-header {
+    width: 90%;
+    max-width: 1000px;
+    padding: 20px 0;
+    text-align: right;
+}
+.score-card {
+    width: 80%;
+    max-width: 700px;
+}
+
+#score-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    text-align: left;
+}
+#score-table th, #score-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+#score-table th {
+    font-family: var(--font-title);
+    font-weight: 700;
+    color: var(--color-bright-pink);
+    text-transform: uppercase;
+}
+#score-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* 8. Модальные окна */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    background-color: var(--color-pink-card); 
+    padding: 30px 40px;
+    border-radius: 30px;
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    color: var(--color-text-dark); 
+    animation: fadeIn 0.3s ease-out;
+}
+#rules-modal .modal-content {
+    max-width: 600px;
+    max-height: 80vh;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-title {
+    font-size: 1.8em;
+    color: var(--color-text-dark);
+}
+.modal-content p {
+    margin: 15px 0;
+}
+.modal-content .btn {
+    margin-top: 20px;
+}
+.rules-content {
+    text-align: left;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 10px 0;
+}
+.rules-content h3 {
+    color: var(--color-bright-pink);
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+.rules-content h3:first-child {
+    margin-top: 0;
+}
+.rules-content ul {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+.rules-content li {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+.rules-content p {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.4em;
+    cursor: pointer;
+    color: var(--color-text-dark);
+    opacity: 0.7;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.modal-close:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.modal-body {
+    text-align: left;
+    line-height: 1.6;
+}
+
+#hint-modal .modal-content {
+    position: relative;
+    max-width: 650px;
+}
+
+
+@media (max-width: 1024px) {
+    .container-game {
+        padding: 15px;
+    }
+    .game-layout {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .card-left,
+    .card-right {
+        width: 100%;
+        min-width: auto;
+    }
+    .level-title {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .number-item,
+    .item.number-item {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+@media (max-width: 768px) {
+    .info-panel {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .status-item {
+        width: 48%;
+        min-width: 140px;
+    }
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .game-area {
+        min-height: 200px;
+        padding: 15px;
+        gap: 12px;
+    }
+    .number-item,
+    .item.number-item {
+        width: 64px;
+        height: 64px;
+        font-size: 1.3em;
+    }
+    .level-title {
+        font-size: 1.1em;
+    }
+    .level-description {
+        font-size: 0.9em;
+    }
+    .selected-numbers-container {
+        width: 100%;
+    }
+    .level1-input-wrap {
+        width: 100%;
+    }
+    .level1-input {
+        width: 100%;
+    }
+    .modal-content {
+        width: 95%;
+        padding: 24px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+    .container-game {
+        padding: 10px;
+    }
+    .info-panel {
+        gap: 8px;
+    }
+    .status-item {
+        width: 100%;
+    }
+    .game-area {
+        gap: 10px;
+        min-height: 180px;
+    }
+    .number-item,
+    .item.number-item {
+        width: 56px;
+        height: 56px;
+        font-size: 1.15em;
+    }
+    .card {
+        padding: 15px;
+    }
+    .modal-content {
+        padding: 20px 16px;
+        border-radius: 18px;
+    }
+    .modal-title {
+        font-size: 1.4em;
+    }
+    .modal-close {
+        top: 8px;
+        right: 10px;
+    }
+}
+
+.cursor-heart {
+    position: absolute;
+    pointer-events: none;
+    background-color: #ff2d55 !important; 
+    z-index: 999999 !important;
+    width: 18px;
+    height: 18px;
+    
+    /* Рисуем сердце через специальную фигуру */
+    clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+    
+    transform: translate(-50%, -50%);
+    /* Используем анимацию полета */
+    animation: heart-fly 0.8s ease-out forwards;
+}
+
+@keyframes heart-fly {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+    }
+    30% {
+        /* Всплеск размера в начале */
+        transform: translate(-50%, -50%) scale(1.2) rotate(var(--r, 0deg));
+    }
+    100% {
+        opacity: 0;
+        /* Разлет в стороны и уменьшение */
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0) rotate(var(--r, 0deg));
+    }
+}
+
+@keyframes heart-fly {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0);
+    }
+}
+
+@keyframes heart-fly {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dest-x)), calc(-50% + var(--dest-y))) scale(0) rotate(var(--rot));
+    }
+}

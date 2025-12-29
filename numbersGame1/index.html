@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Порядок чисел</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body data-theme="light" data-page="index">
+
+    <header class="main-header">
+        <h1 class="app-title">Порядок чисел</h1>
+        <nav>
+            <button id="btn-theme" class="nav-btn btn">Тема</button>
+            <button id="btn-rules" class="nav-btn btn">Правила игры</button>
+            <a href="score.html"><button class="nav-btn btn">Таблица лидеров</button></a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="card card-center">
+            <h3 class="card-title">Вход</h3>
+            <input type="text" id="username-input" placeholder="Введите имя" class="input-field">
+            <button id="btn-play" class="btn btn-main">Играть</button>
+        </div>
+    </main>
+    
+    <div id="theme-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 class="modal-title">Выберите тему</h2>
+            <select id="palette-select-index" class="input-field">
+                <option value="light">Светлая</option>
+                <option value="dark">Темная</option>
+            </select>
+            <button id="theme-close" class="btn">Закрыть</button>
+        </div>
+    </div>
+
+    <div id="rules-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 class="modal-title">Правила игры</h2>
+            <div class="rules-content">
+                <h3>Общие правила:</h3>
+                <ul>
+                    <li>У вас есть 3 жизни</li>
+                    <li>На прохождение каждого уровня дается ограниченное время</li>
+                    <li>За правильные ответы вы получаете очки</li>
+                    <li>За неправильные ответы теряете жизнь и очки</li>
+                </ul>
+                
+                <h3>Уровень 1: Поиск чисел</h3>
+                <p>Выбрать все числа в порядке возрастания, которые делятся на заданное число без остатка или являются степенью двойки</p>
+
+                <h3>Уровень 2: Последовательности</h3>
+                <p>Выбрать все числа, которые продолжают заданную последовательность (арифметическая прогрессия)</p>
+                
+                <h3>Уровень 3: Верное выражение</h3>
+                <p>Составить верное математическое равенство.</p>
+            </div>
+            <button id="rules-close" class="btn">Закрыть</button>
+        </div>
+    </div>
+
+    <script type="module" src="src/main_index.js"></script>
+</body>
+</html>
